@@ -11360,7 +11360,7 @@
 	},
 	"info": {
 		"title": "OpenMeshTak Core API",
-		"version": "0.4.1",
+		"version": "0.4.2",
 		"description": "Authoritative API for OpenMeshTak provisioning and mission distribution.",
 		"license": {
 			"name": "AGPL-3.0-only"
@@ -24859,6 +24859,16 @@
 								}
 							}
 						}
+					},
+					"503": {
+						"description": "Other imports are running",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProblemDetails"
+								}
+							}
+						}
 					}
 				},
 				"description": "Creates a data package from an ATAK Data Package (`application/zip`) or a CoT file\n(`application/xml`) and imports it into the first layer. The name comes from the package\nmanifest, otherwise from `fileName`. A failed import leaves no package behind.",
@@ -26448,6 +26458,16 @@
 					},
 					"422": {
 						"description": "Unreadable archive",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProblemDetails"
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Other imports are running",
 						"content": {
 							"application/json": {
 								"schema": {
