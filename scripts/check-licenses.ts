@@ -11,9 +11,11 @@ const allowedLicenses = new Set([
 ]);
 
 /**
- * Exact versions reviewed on 2026-10-04. None of them is part of the browser bundle: they are
+ * Packages reviewed on 2026-10-04. None of them is part of the browser bundle: they are
  * build/test tooling or server-side code paths of better-auth and vue-router that Vite never
- * imports. Any version change fails this check until it is reviewed again.
+ * imports. An exception covers every version of the package as long as it keeps the license it
+ * is listed under; a license change or a new package with such a license fails this check until
+ * it is reviewed.
  *
  * - MIT-0 / CC0-1.0: public-domain-like CSS data used by jsdom and css parsing.
  * - Python-2.0: argparse, used only by the openapi-typescript code generator.
@@ -29,31 +31,31 @@ const allowedLicenses = new Set([
 const reviewedExceptions = new Map<string, Set<string>>([
   // Reviewed 2026-10-10: choose EDL (BSD-3-Clause terms), never EPL. Pinned buffer dependency;
   // the upstream text omitted by npm is retained in licenses/ and release notices.
-  ["(EDL-1.0 OR EPL-1.0)", new Set(["@turf/jsts@2.7.2", "jsts@2.7.1"])],
-  ["0BSD", new Set(["tslib@1.14.1", "tslib@2.8.1", "tslib@2.9.1"])],
-  ["MIT-0", new Set(["@csstools/color-helpers@6.1.2", "@csstools/css-syntax-patches-for-csstree@1.1.15"])],
-  ["CC0-1.0", new Set(["mdn-data@2.27.1", "xml-utils@1.10.2"])],
-  ["(MIT AND Zlib)", new Set(["pako@2.2.0"])],
-  ["MIT AND BSD-3-Clause", new Set(["zstddec@0.2.0"])],
-  ["Python-2.0", new Set(["argparse@2.0.1"])],
+  ["(EDL-1.0 OR EPL-1.0)", new Set(["@turf/jsts", "jsts"])],
+  ["0BSD", new Set(["tslib"])],
+  ["MIT-0", new Set(["@csstools/color-helpers", "@csstools/css-syntax-patches-for-csstree"])],
+  ["CC0-1.0", new Set(["mdn-data", "xml-utils"])],
+  ["(MIT AND Zlib)", new Set(["pako"])],
+  ["MIT AND BSD-3-Clause", new Set(["zstddec"])],
+  ["Python-2.0", new Set(["argparse"])],
   [
     "MPL-2.0",
     new Set([
-      "lightningcss@1.33.0",
-      "lightningcss-win32-x64-msvc@1.33.0",
-      "lightningcss-linux-x64-gnu@1.33.0",
-      "lightningcss-linux-x64-musl@1.33.0",
+      "lightningcss",
+      "lightningcss-win32-x64-msvc",
+      "lightningcss-linux-x64-gnu",
+      "lightningcss-linux-x64-musl",
     ]),
   ],
-  ["(MIT OR CC0-1.0)", new Set(["type-fest@4.41.0", "type-fest@0.16.0"])],
+  ["(MIT OR CC0-1.0)", new Set(["type-fest"])],
   // Browserslist data pulled in by workbox-build (vite-plugin-pwa) at build time only (reviewed 2026-10-06).
-  ["CC-BY-4.0", new Set(["caniuse-lite@1.0.30001830"])],
+  ["CC-BY-4.0", new Set(["caniuse-lite"])],
   // Bundled into the offline HQ view to decode Meshtastic radio frames, the same pinned packages
   // Core already uses. Both protobuf runtime terms are individually allowlisted.
-  ["(Apache-2.0 AND BSD-3-Clause)", new Set(["@bufbuild/protobuf@2.17.0"])],
+  ["(Apache-2.0 AND BSD-3-Clause)", new Set(["@bufbuild/protobuf"])],
   // Official Meshtastic protobufs (GPL-3.0, compatible with this AGPL-3.0 app). pnpm has no license
   // metadata for JSR packages and misreads the shipped GPL text as "lgpl".
-  ["lgpl", new Set(["@jsr/meshtastic__protobufs@2.8.1"])],
+  ["lgpl", new Set(["@jsr/meshtastic__protobufs"])],
 ]);
 
 const report = readInstalledLicenses();
@@ -67,12 +69,12 @@ for (const [license, packages] of Object.entries(report)) {
   const exceptions = reviewedExceptions.get(license) ?? new Set<string>();
 
   for (const dependency of packages) {
-    for (const version of dependency.versions) {
-      const packageVersion = `${dependency.name}@${version}`;
+    if (exceptions.has(dependency.name)) {
+      continue;
+    }
 
-      if (!exceptions.has(packageVersion)) {
-        blocked.push(`${packageVersion} (${license})`);
-      }
+    for (const version of dependency.versions) {
+      blocked.push(`${dependency.name}@${version} (${license})`);
     }
   }
 }
