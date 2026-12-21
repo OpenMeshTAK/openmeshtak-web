@@ -10,6 +10,7 @@ import {
   mdiUnfoldMoreHorizontal,
 } from "@mdi/js";
 import { computed, ref } from "vue";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { formatAge } from "../history/track-timeline";
 import { activeFilterCount, groupContacts, type ContactFilter, type ContactKind, type ContactRow, type ContactSort, type ContactStatus } from "./contact-list";
 
@@ -150,7 +151,7 @@ function age(row: ContactRow): string {
               :key="option.value"
               size="small"
               :variant="filter.status === option.value ? 'tonal' : 'text'"
-              :color="filter.status === option.value ? 'primary' : undefined"
+              :color="optionalProp(filter.status === option.value ? 'primary' : undefined)"
               @click="setFilter({ status: option.value })"
             >
               {{ option.title }}
@@ -164,7 +165,7 @@ function age(row: ContactRow): string {
                 :key="option.value"
                 size="small"
                 :variant="filter.kind === option.value ? 'tonal' : 'text'"
-                :color="filter.kind === option.value ? 'primary' : undefined"
+                :color="optionalProp(filter.kind === option.value ? 'primary' : undefined)"
                 @click="setFilter({ kind: option.value })"
               >
                 {{ option.title }}
@@ -178,7 +179,7 @@ function age(row: ContactRow): string {
               :key="option.value"
               size="small"
               :variant="filter.sort === option.value ? 'tonal' : 'text'"
-              :color="filter.sort === option.value ? 'primary' : undefined"
+              :color="optionalProp(filter.sort === option.value ? 'primary' : undefined)"
               @click="setFilter({ sort: option.value })"
             >
               {{ option.title }}

@@ -12,6 +12,7 @@ import { DISTANCE_UNITS, type DistanceUnit } from "../map/range-bearing";
 import { DEFAULT_GRID_SETTINGS, type GridSettings } from "../map/mgrs-grid";
 import SegmentedControl from "@/shared/components/SegmentedControl.vue";
 import InfoHint from "@/shared/components/InfoHint.vue";
+import { optionalProp } from "@/shared/components/optional-prop";
 import type { LiveLabelMode } from "../map/live-layer";
 import InspectorToggle from "./InspectorToggle.vue";
 
@@ -167,14 +168,14 @@ function choose(value: EditorTool): void {
     <div v-if="!viewOnly" class="toolbar-section" role="group" aria-label="Drawing and measuring">
       <v-tooltip v-for="item in visibleDirectTools" :key="item.value" :text="choiceTooltip(item)" max-width="320" location="end">
         <template #activator="{ props: tooltip }">
-          <v-btn v-bind="tooltip" :icon="item.icon" :variant="tool === item.value ? 'tonal' : 'text'" :color="tool === item.value ? 'primary' : undefined" size="small" rounded="lg" :aria-label="item.label" :aria-pressed="tool === item.value" @click="choose(item.value)" />
+          <v-btn v-bind="tooltip" :icon="item.icon" :variant="tool === item.value ? 'tonal' : 'text'" :color="optionalProp(tool === item.value ? 'primary' : undefined)" size="small" rounded="lg" :aria-label="item.label" :aria-pressed="tool === item.value" @click="choose(item.value)" />
         </template>
       </v-tooltip>
       <v-menu v-for="group in visibleGroups" :key="group.id" :model-value="openGroup === group.id" location="end top" offset="8" @update:model-value="openGroup = $event ? group.id : null">
         <template #activator="{ props: menu }">
           <v-tooltip :text="groupTooltip(group)" max-width="320" location="end">
             <template #activator="{ props: tooltip }">
-              <v-btn v-bind="{ ...tooltip, ...menu }" icon :variant="activeChoice(group) ? 'tonal' : 'text'" :color="activeChoice(group) ? 'primary' : undefined" size="small" rounded="lg" :aria-label="groupTooltip(group)" :aria-pressed="Boolean(activeChoice(group))">
+              <v-btn v-bind="{ ...tooltip, ...menu }" icon :variant="activeChoice(group) ? 'tonal' : 'text'" :color="optionalProp(activeChoice(group) ? 'primary' : undefined)" size="small" rounded="lg" :aria-label="groupTooltip(group)" :aria-pressed="Boolean(activeChoice(group))">
                 <v-icon :icon="activeChoice(group)?.icon ?? group.icon" />
                 <v-icon :icon="mdiChevronDown" size="12" class="tool-chevron" />
               </v-btn>
@@ -184,7 +185,7 @@ function choose(value: EditorTool): void {
         <v-sheet rounded="lg" elevation="2" class="toolbar-popout" role="group" :aria-label="group.label">
           <v-tooltip v-for="item in group.items" :key="item.value" :text="choiceTooltip(item)" max-width="320" location="top">
             <template #activator="{ props: tooltip }">
-              <v-btn v-bind="tooltip" :icon="item.icon" :variant="tool === item.value ? 'tonal' : 'text'" :color="tool === item.value ? 'primary' : undefined" size="small" rounded="lg" :aria-label="item.label" :aria-pressed="tool === item.value" @click="choose(item.value)" />
+              <v-btn v-bind="tooltip" :icon="item.icon" :variant="tool === item.value ? 'tonal' : 'text'" :color="optionalProp(tool === item.value ? 'primary' : undefined)" size="small" rounded="lg" :aria-label="item.label" :aria-pressed="tool === item.value" @click="choose(item.value)" />
             </template>
           </v-tooltip>
           <template v-if="group.id === 'measure'">

@@ -19,6 +19,7 @@ import ErrorState from "@/shared/components/ErrorState.vue";
 import ViewContent from "@/shared/components/layout/ViewContent.vue";
 import ViewHeader from "@/shared/components/layout/ViewHeader.vue";
 import { useAsyncData } from "@/shared/composables/useAsyncData";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { useSession } from "@/modules/auth/session";
 import CreateEventDialog from "../components/CreateEventDialog.vue";
 import EventStatusBadge from "../components/EventStatusBadge.vue";
@@ -190,7 +191,7 @@ onMounted(events.load);
             />
             <v-btn
               variant="tonal"
-              :color="attentionOnly ? 'warning' : undefined"
+              :color="optionalProp(attentionOnly ? 'warning' : undefined)"
               :prepend-icon="attentionOnly ? mdiCheck : mdiAlertCircleOutline"
               :aria-pressed="attentionOnly"
               height="40"

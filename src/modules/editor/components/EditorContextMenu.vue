@@ -9,6 +9,7 @@ import {
   mdiTrashCanOutline,
 } from "@mdi/js";
 import { computed } from "vue";
+import { optionalProp } from "@/shared/components/optional-prop";
 import type { PackageLayerDto, PackageObjectDto } from "@/modules/data-packages/data-packages.api";
 
 export interface ContextTarget {
@@ -60,7 +61,7 @@ function choose(action: () => void): void {
 <template>
   <v-menu
     v-model="open"
-    :target="target ? [target.clientX, target.clientY] : undefined"
+    :target="optionalProp(target ? [target.clientX, target.clientY] : undefined)"
     location="bottom start"
     :close-on-content-click="false"
   >

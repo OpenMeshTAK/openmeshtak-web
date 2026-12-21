@@ -4,6 +4,7 @@ import { computed, ref } from "vue";
 import ConfirmDialog from "@/shared/components/ConfirmDialog.vue";
 import InfoHint from "@/shared/components/InfoHint.vue";
 import DataTable from "@/shared/components/DataTable.vue";
+import { optionalProp } from "@/shared/components/optional-prop";
 import type { TakClientCertificateDto } from "../tak-server.api";
 
 /** Issued client certificates with revocation; used for all certificates and for a user's own. */
@@ -131,7 +132,7 @@ function confirm(): void {
       </template>
       <template #[`item.status`]="{ item }">
         <span class="text-no-wrap">
-          <v-chip size="small" variant="tonal" :color="statusColor[item.status]" class="text-capitalize">{{ item.status }}</v-chip>
+          <v-chip size="small" variant="tonal" :color="optionalProp(statusColor[item.status])" class="text-capitalize">{{ item.status }}</v-chip>
           <v-chip
             v-if="item.status === 'valid' && item.issuedForOldEndpoint"
             size="small"

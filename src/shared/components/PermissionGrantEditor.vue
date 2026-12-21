@@ -2,6 +2,7 @@
 import { mdiCalendarOutline, mdiClose, mdiEarth, mdiPencil, mdiPlus } from "@mdi/js";
 import { computed, ref } from "vue";
 import type { Permission, Schemas } from "@/shared/api/types";
+import { optionalProp } from "@/shared/components/optional-prop";
 import PermissionScopeDialog from "./PermissionScopeDialog.vue";
 
 type Grant = Schemas["PermissionGrantDto"];
@@ -89,14 +90,14 @@ function removeEvent(eventId: string): void {
   <div>
     <div class="scope-list">
       <div v-for="scope in scopes" :key="scope.eventId ?? 'all'" class="scope-row">
-        <v-avatar :color="scope.eventId === null ? 'primary' : undefined" variant="tonal" rounded="lg" size="36">
+        <v-avatar :color="optionalProp(scope.eventId === null ? 'primary' : undefined)" variant="tonal" rounded="lg" size="36">
           <v-icon :icon="scope.eventId === null ? mdiEarth : mdiCalendarOutline" size="20" />
         </v-avatar>
         <div class="scope-row__text">
           <div class="text-body-large">{{ scope.name }}</div>
           <div class="text-body-small text-medium-emphasis">{{ scope.description }}</div>
         </div>
-        <v-chip size="small" variant="tonal" :color="permissionsFor(scope.eventId).length > 0 ? 'primary' : undefined">
+        <v-chip size="small" variant="tonal" :color="optionalProp(permissionsFor(scope.eventId).length > 0 ? 'primary' : undefined)">
           {{ countLabel(scope.eventId) }}
         </v-chip>
         <v-btn variant="tonal" size="small" :prepend-icon="mdiPencil" @click="edit(scope)">

@@ -9,6 +9,7 @@ import QrCode from "@/shared/components/QrCode.vue";
 import { isApiProblem } from "@/shared/errors/api-problem";
 import { connectRealtime } from "@/shared/realtime/realtime";
 import { useToast } from "@/shared/feedback/toast";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { useSession } from "@/modules/auth/session";
 import { createTakEnrollment, type TakEnrollmentDto } from "../tak-server.api";
 
@@ -147,7 +148,7 @@ function close(): void {
             role="radio"
             :aria-checked="client === option.value"
             variant="tonal"
-            :color="client === option.value ? 'primary' : undefined"
+            :color="optionalProp(client === option.value ? 'primary' : undefined)"
             :prepend-icon="option.icon"
             height="56"
             class="client-choice__option"
