@@ -7,6 +7,7 @@ import SegmentedControl from "@/shared/components/SegmentedControl.vue";
 import { describeError } from "@/shared/errors/api-problem";
 import { fieldErrors, messagesFor } from "@/shared/errors/field-errors";
 import { useToast } from "@/shared/feedback/toast";
+import { optionalProp } from "@/shared/components/optional-prop";
 import {
   addTakServerCertificate,
   removeTakServerCertificate,
@@ -135,7 +136,7 @@ async function useCa(): Promise<void> {
           members' apps are separate and always come from the OpenMeshTak CA.
         </InfoHint>
       </div>
-      <v-chip size="small" variant="tonal" :color="activeSource === 'ca' ? undefined : 'success'">
+      <v-chip size="small" variant="tonal" :color="optionalProp(activeSource === 'ca' ? undefined : 'success')">
         {{ sourceLabels[activeSource] }}
       </v-chip>
     </div>

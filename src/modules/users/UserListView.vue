@@ -21,6 +21,7 @@ import { describeError, isApiProblem } from "@/shared/errors/api-problem";
 import { useToast } from "@/shared/feedback/toast";
 import { useSession } from "@/modules/auth/session";
 import { normalizeUsernameInput, USERNAME_HINT, usernameRule } from "@/shared/forms/username";
+import { optionalProp } from "@/shared/components/optional-prop";
 import CreateUserDialog from "./CreateUserDialog.vue";
 import SetupLinkDialog from "./SetupLinkDialog.vue";
 import UserGroupsDialog from "./UserGroupsDialog.vue";
@@ -323,7 +324,7 @@ onMounted(load);
               v-tooltip:top="action.label"
               :icon="action.icon"
               :aria-label="`${action.label}: ${item.displayName}`"
-              :color="action.color"
+              :color="optionalProp(action.color)"
               :disabled="action.disabled === true"
               variant="text"
               size="small"

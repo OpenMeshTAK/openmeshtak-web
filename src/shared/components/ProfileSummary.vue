@@ -2,6 +2,7 @@
 import { mdiAccountGroup, mdiMapMarkerAccount, mdiShieldAccount, mdiTimerSand } from "@mdi/js";
 import { computed } from "vue";
 import type { Schemas } from "@/shared/api/types";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { takTeamSwatches } from "./tak-team-colors";
 
 const props = defineProps<{ eventName: string; profile: Schemas["ResolvedProfileDto"] }>();
@@ -60,7 +61,7 @@ const meshtasticName = computed(() => {
               :key="channel.id"
               size="x-small"
               variant="tonal"
-              :prepend-icon="channel.delivery === 'on-site' ? mdiTimerSand : undefined"
+              :prepend-icon="optionalProp(channel.delivery === 'on-site' ? mdiTimerSand : undefined)"
             >
               {{ channel.name }}<template v-if="channel.delivery === 'on-site'">&nbsp;· handed out on site</template>
             </v-chip>

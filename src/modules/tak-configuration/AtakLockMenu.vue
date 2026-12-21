@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { mdiCheck, mdiEyeOffOutline, mdiLockOpenCheckOutline, mdiLockOpenVariantOutline, mdiLockOutline } from "@mdi/js";
 import { computed } from "vue";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { RESTRICTION_MODES, type RestrictionMode } from "./tak-settings";
 
 /**
@@ -21,7 +22,7 @@ const current = computed(() => choices.find(({ value }) => value === props.mode)
       <v-btn
         v-bind="activator"
         :icon="mode === null ? mdiLockOpenVariantOutline : ICONS[mode]"
-        :color="mode === 'disabled' || mode === 'hidden' ? 'warning' : undefined"
+        :color="optionalProp(mode === 'disabled' || mode === 'hidden' ? 'warning' : undefined)"
         :class="{ 'text-medium-emphasis': mode === null }"
         :disabled="disabled"
         variant="text"

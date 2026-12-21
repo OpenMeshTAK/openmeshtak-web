@@ -7,6 +7,7 @@ import FormSection from "@/shared/components/layout/FormSection.vue";
 import { useAsyncData } from "@/shared/composables/useAsyncData";
 import { fieldErrors, messagesFor } from "@/shared/errors/field-errors";
 import { useToast } from "@/shared/feedback/toast";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { currentAccountEmail } from "@/modules/auth/account-email";
 import { getEmailSettings, saveEmailSettings, sendTestEmail, type EmailSettingsChanges, type EmailSettingsDto } from "./email-settings.api";
 
@@ -161,7 +162,7 @@ onMounted(async () => {
               type="password"
               autocomplete="new-password"
               :label="page.data.value.passwordSet ? 'Password (saved)' : 'Password (optional)'"
-              :append-inner-icon="page.data.value.passwordSet && newPassword === '' ? mdiClose : undefined"
+              :append-inner-icon="optionalProp(page.data.value.passwordSet && newPassword === '' ? mdiClose : undefined)"
               @click:append-inner="confirmRemovePassword = true"
             />
           </v-col>

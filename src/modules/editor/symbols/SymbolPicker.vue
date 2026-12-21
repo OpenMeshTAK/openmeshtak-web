@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { mdiCircle, mdiMagnify, mdiSquareRounded, mdiTriangle } from "@mdi/js";
 import { computed, ref, watch } from "vue";
+import { optionalProp } from "@/shared/components/optional-prop";
 import { useSession } from "@/modules/auth/session";
 import { symbolPreview } from "../map/cot-symbol";
 import type { IconChoice } from "../useIconSets";
@@ -123,7 +124,7 @@ function iconLabel(icon: IconChoice): string {
         :title="marker.cotType ?? 'b-m-p-s-m'"
         @click="emit('select', marker.cotType)"
       >
-        <v-icon :icon="marker.cotType === null ? mdiCircle : POINT_ICONS[marker.cotType]" size="28" />
+        <v-icon :icon="optionalProp(marker.cotType === null ? mdiCircle : POINT_ICONS[marker.cotType])" size="28" />
         <span>{{ marker.label }}</span>
       </button>
     </div>
